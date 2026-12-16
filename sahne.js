@@ -199,7 +199,7 @@ export default async function kur(el,{blok,renk,sec,cevre,yerSec}){
  function ayarla(k,l,s){
   const degisti=k!==kat||l.join()!==liveList.join()||kirli;
   if(degisti){kat=k;liveList=l;ust.visible=k===1;kesit.visible=k===0;boya.color.set(renk[k]);boya.emissive.set(renk[k]);
-   gM.clear();hit=[];etk.forEach(q=>q.d.remove());etk=[];
+   gM.traverse(q=>{if(q.isMesh||q.isLineSegments)if(q!==secG)q.geometry.dispose()});gM.clear();hit=[];etk.forEach(q=>q.d.remove());etk=[];
    const var_=l.filter(u=>birim[u]);if(var_.length){const gs=var_.map(u=>birim[u].g.clone());mes=new T.Mesh(mergeGeometries(gs),boya);gM.add(mes);
     const ln=gs.map(g=>new T.EdgesGeometry(g));gM.add(new T.LineSegments(mergeGeometries(ln),cizgi))}
    const say={};for(const u of var_){const b=birim[u];say[b.blok]=(say[b.blok]||0)+1;const h=new T.Mesh(b.g);h.name=u;h.visible=true;h.updateMatrixWorld();hit.push(h);const d=document.createElement('i');d.textContent=u;eti.append(d);etk.push({d,p:b.ust,u})}
@@ -211,11 +211,11 @@ export default async function kur(el,{blok,renk,sec,cevre,yerSec}){
  const v=new T.Vector3;
  function etiketle(){const w=el.clientWidth,h=el.clientHeight,uz=K.position.distanceTo(O.target),yakin=uz<(w<600?95:135),gen=cvMod||uz>900,kutular=[];
   const koy=(e,g,x,y,gw,gh)=>{if(g){g=false;const y0=y;for(const[kx,ky]of e.m?[[0,0],[0,28],[-80,0],[-80,28],[0,-28],[-80,56]]:[[0,0]]){const X=T.MathUtils.clamp(x+kx,gw+2,w-gw-2),r=[X-gw,y0+ky-gh,X+gw,y0+ky+gh];if(!kutular.some(q=>r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1])){kutular.push(r);g=true;x=X;y=y0+ky;break}}}e.d.style.display=g?'':'none';if(g)e.d.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`;e.x=g?x:-999;e.y=y;e.gw=gw;return g};
-  if(gen)kutular.push([0,0,w<600?178:186,66],[w-66,0,w,176]);
+  kutular.push([0,0,w<600?178:186,66],[w-66,0,w,176]);
   for(const e of[...Y].sort((a,b)=>(b.ad===seciliY&&!!seciliY)-(a.ad===seciliY&&!!seciliY))){v.copy(e.p).project(K);let x=(v.x+1)/2*w;const y=(1-v.y)/2*h,ic=x>4&&x<w-4;if(!e.gw0){e.d.style.display='';e.gw0=e.d.offsetWidth/2+3}
    if(!e.hl)x=T.MathUtils.clamp(x,e.gw0+2,w-e.gw0-2);const g=koy(e,gen&&ic&&v.z<1&&y>14&&y<h-14&&(!e.hl||cvMod),x,y,e.gw0,14);if(e.m){e.m.visible=g;e.d.classList.toggle('s',e.ad===seciliY)}}
-  for(const e of[...etk].sort((a,b)=>(b.u===seciliU)-(a.u===seciliU))){v.copy(e.p).project(K);const x=(v.x+1)/2*w,y=(1-v.y)/2*h,on=!gen&&v.z<1&&x>8&&x<w-8&&y>8&&y<h-8;let g=on&&(e.u?yakin||e.u===seciliU:!yakin);
-   if(g){const r=e.u?[x-19,y-11,x+19,y+11]:[x-25,y-14,x+25,y+14];if(kutular.some(q=>r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1]))g=false;else kutular.push(r)}
+  for(const e of[...etk].sort((a,b)=>(b.u===seciliU)-(a.u===seciliU))){v.copy(e.p).project(K);let x=(v.x+1)/2*w;const y=(1-v.y)/2*h,on=!gen&&v.z<1&&x>8&&x<w-8&&y>8&&y<h-8;let g=on&&(e.u?yakin||e.u===seciliU:!yakin);
+   if(g){g=false;const a=e.u?21:30,b=e.u?12:15,x0=T.MathUtils.clamp(x,a+2,w-a-2);for(const kx of e.u?[0]:[0,-34,34,-68]){const X=T.MathUtils.clamp(x0+kx,a+2,w-a-2),r=[X-a,y-b,X+a,y+b];if(!kutular.some(q=>r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1])){kutular.push(r);g=true;x=X;break}}}
    e.d.style.display=g?'':'none';if(g){e.d.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`;e.d.className=e.u===seciliU?'s':'';e.x=x;e.y=y}else e.x=-99}}
  const git=(poz,hed,sure=900)=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches||document.hidden)sure=0;uc={a:K.position.clone(),b:poz,c:O.target.clone(),d:hed,t:performance.now(),s:sure};ciz()};
  function ev(sure=900){const dar=K.aspect<1.1,hed=dar?new T.Vector3(-14,0,-8):new T.Vector3(-18,0,-8),y=dar?new T.Vector3(62,205,150):new T.Vector3(70,135,140);git(hed.clone().add(y.multiplyScalar(dar?Math.min(1.5,1/Math.max(.66,K.aspect))*1.02:Math.max(1.12,1.72/K.aspect))),hed,sure)}
@@ -230,8 +230,8 @@ export default async function kur(el,{blok,renk,sec,cevre,yerSec}){
   const yt=Y.find(q=>q.ad&&q.x>-900&&Math.abs(q.x-x)<q.gw&&Math.abs(q.y-y)<18);if(yt)return yerSec(yt.ad);if(cvMod||K.position.distanceTo(O.target)>900){const p=Y[0];if(Math.abs(p.x-x)<60&&Math.abs(p.y-y)<22)yerSec(null,true);return}
   const et=etk.filter(q=>q.x>-99&&Math.hypot(q.x-x,q.y-y)<24).sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y))[0];
   if(et)return et.u?sec(et.u):blokUcus(et.b);
-  ray.setFromCamera(new T.Vector2(x/r.width*2-1,1-y/r.height*2),K);const h=ray.intersectObjects(hit,false)[0];sec(h?h.object.name:null)});
- O.addEventListener('change',ciz);
+  ray.setFromCamera(new T.Vector2(x/r.width*2-1,1-y/r.height*2),K);const h=ray.intersectObjects(hit,false)[0];if(h){const o=ray.intersectObjects([alt,kat?ust:kesit],true)[0];if(o&&o.distance<h.distance-6)return sec(null)}sec(h?h.object.name:null)});
+ O.addEventListener('change',ciz);R.domElement.addEventListener('webglcontextrestored',()=>{R.shadowMap.needsUpdate=true;ciz()});
  let dur=false,sonD=0;
  function dongu(t){requestAnimationFrame(dongu);if(dur)return;
   if(uc){const k=uc.s?Math.min(1,(t-uc.t)/uc.s):1,e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;K.position.lerpVectors(uc.a,uc.b,Math.max(0,e));O.target.lerpVectors(uc.c,uc.d,Math.max(0,e));if(k>=1)uc=null;iste=true}
@@ -239,5 +239,5 @@ export default async function kur(el,{blok,renk,sec,cevre,yerSec}){
   {const d=K.position.distanceTo(O.target);if(Math.abs(d-sonD)>d*.02){sonD=d;K.near=Math.max(1,d/300);K.far=d*4+12000;K.updateProjectionMatrix();S.fog.near=900+d*1.3;S.fog.far=3600+d*3.2}}
   if(iste){iste=false;R.render(S,K);etiketle()}}
  boyut();ev(0);const ro=new ResizeObserver(boyut);ro.observe(el);requestAnimationFrame(dongu);
- return{ayarla,ucus,ev,cevreMod,yerUc,yakin:f=>{const d=K.position.clone().sub(O.target);d.setLength(T.MathUtils.clamp(d.length()*f,16,10500));git(O.target.clone().add(d),O.target.clone(),300)},durdur:b=>{dur=b;ciz()},bilgi:()=>R.info.render,kamera:(p,h)=>{K.position.set(...p);O.target.set(...h);uc=null;ciz()}};
+ return{ayarla,ucus,ev,cevreMod,yerUc,yakin:f=>{const d=K.position.clone().sub(O.target);d.setLength(T.MathUtils.clamp(d.length()*f,16,10500));git(O.target.clone().add(d),O.target.clone(),300)},durdur:b=>{dur=b;ciz()},bilgi:()=>R.info.render,konum:()=>({d:K.position.distanceTo(O.target),cv:cvMod}),kamera:(p,h)=>{K.position.set(...p);O.target.set(...h);uc=null;ciz()}};
 }

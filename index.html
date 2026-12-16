@@ -174,11 +174,11 @@ $('zi').onclick=()=>uc3?U3?.yakin(.68):yakin(z*1.6);$('zo').onclick=()=>uc3?U3?.
 const km=d=>d<1000?d+' m':(d/1000).toLocaleString('tr-TR',{maximumFractionDigits:1})+' km';
 function yerler(){const T={otel:'Otel ve casino',plaj:'Plaj ve deniz',market:'Market',restoran:'Restoran',saglik:'Eczane ve sağlık'};
  $('cv').innerHTML='<p>Mesafeler projeden kuş uçuşu ve yaklaşıktır. 3 km çevresindekiler haritada işaretli.</p>'+Object.entries(T).map(([t,a])=>`<h2 class="yt">${a}</h2>`+(t==='plaj'?`<div class="yr plaj"><s></s>En yakın sahil<b>${km(CV.deniz)}</b></div>`:'')+CV.yer.filter(y=>y[1]===t).sort((a,b)=>a[4]-b[4]).map(y=>`<button class="yr ${t}" data-y="${esc(y[0])}" ${y[4]>3100?'disabled':''} aria-pressed="${y[0]===yer1}"><s></s>${esc(y[0])}<b>${km(y[4])}</b></button>`).join('')).join('')+'<p style="margin-top:16px">Çevredeki binalar temsilidir. Uydu görseli DND Cyprus proje sunumundan. Yollar © OpenStreetMap katkıcıları.</p>'}
-function cevre(b,ucus=true){if(!U3)return;cv=b;yer1=null;if(b&&!uc3)gorunum(true);$('g4').setAttribute('aria-pressed',b);$('g3').setAttribute('aria-pressed',!b&&uc3);$('tip').hidden=$('ls').hidden=b;$('cv').hidden=!b;if(b){sel=null;ciz();yerler()}U3.cevreMod(b,ucus)}
+function cevre(b,ucus=true){if(!U3)return;if(b&&!uc3)gorunum(true);cv=b;yer1=null;$('g4').setAttribute('aria-pressed',b);$('g3').setAttribute('aria-pressed',!b&&uc3);$('tip').hidden=$('ls').hidden=b;$('cv').hidden=!b;if(b){sel=null;ciz();yerler()}U3.cevreMod(b,ucus)}
 function yerSec(ad,proje){if(proje)return cevre(false);if(!cv)cevre(true,false);yer1=ad;yerler();U3.yerUc(ad)}
 $('cv').onclick=e=>{const b=e.target.closest('[data-y]');if(!b||b.disabled)return;yerSec(b.dataset.y);if(innerWidth<=820)scrollTo({top:map.offsetTop-8,behavior:'smooth'})};
 $('g4').onclick=()=>cevre(true);
-function gorunum(b){if(cv)cevre(false,false);uc3=b;$('uc').hidden=!b;w.hidden=b;map.classList.toggle('duz',!b);$('g3').setAttribute('aria-pressed',b);$('g2').setAttribute('aria-pressed',!b);U3?.durdur(!b);if(!b){const i=w.querySelector('img');if(i.dataset.src){i.src=i.dataset.src;delete i.dataset.src}}if(L)ciz()}
+function gorunum(b){if(cv){cevre(false,false);U3.ev(0)}uc3=b;$('uc').hidden=!b;w.hidden=b;map.classList.toggle('duz',!b);$('g3').setAttribute('aria-pressed',b);$('g2').setAttribute('aria-pressed',!b);U3?.durdur(!b);if(!b){const i=w.querySelector('img');if(i.dataset.src){i.src=i.dataset.src;delete i.dataset.src}}if(L)ciz()}
 $('g3').onclick=()=>{if(cv)cevre(false);else gorunum(true)};$('g2').onclick=()=>gorunum(false);
 map.addEventListener('wheel',e=>{if(uc3)return;e.preventDefault();const r=map.getBoundingClientRect();yakin(z*Math.exp(-e.deltaY*.0018),e.clientX-r.left,e.clientY-r.top)},{passive:false});
 
