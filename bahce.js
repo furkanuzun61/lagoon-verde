@@ -2,30 +2,15 @@
 // Yerlesim kusbakisi render'dan, havuz kotlari (-1.20 / +0.20) mimari projeden.
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-export default async function bahce({T,S,M,CX,CY,TW,TH,px,tuval,env,dalga,mobil,aniso,LAGUN,ADA,COCUK,HAVUZ,SEMSIYE,KULUBE,ARABA,blok,ciz}){
+export default async function bahce({T,S,M,CX,CY,TW,TH,px,tuval,env,dalga,mobil,aniso,LAGUN,ADA,COCUK,HAVUZ,SEMSIYE,KULUBE,ARABA,blok,I}){
  let th=77;const rn=()=>(th=th*16807%2147483647)/2147483647;
  const G=new T.Group();S.add(G);
- const [O,r1,r2,rs]=await Promise.all([fetch('ortak.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r;return r.json()}),...['m1.png','m2.png','su.jpg'].map(u=>new T.TextureLoader().loadAsync(u))]);
- for(const t of[r1,r2,rs]){t.colorSpace=T.NoColorSpace;t.generateMipmaps=true;t.anisotropy=aniso}
+ const [O,GVT]=await Promise.all(['ortak.json','gv.json'].map(u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r;return r.json()})));
  const L=(c,o)=>new T.MeshLambertMaterial({color:c,...o}),P=(c,r,o)=>new T.MeshStandardMaterial({color:c,roughness:r,envMap:env,envMapIntensity:.6,...o});
  const tek=(f,n=512)=>{const t=tuval(n,n,f);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=aniso;return t};
  const leke=(g,w,n,r0,r1,f)=>{for(let i=0;i<n;i++){const x=rn()*w,y=rn()*w,r=r0+rn()*(r1-r0);g.fillStyle=f();for(const a of[-w,0,w])for(const b of[-w,0,w])if(x+a>-r&&x+a<w+r&&y+b>-r&&y+b<w+r){g.beginPath();g.arc(x+a,y+b,r,0,7);g.fill()}}};
- const tCim=tek((g,w)=>{g.fillStyle='#4b7a26';g.fillRect(0,0,w,w);leke(g,w,60,20,60,()=>`hsla(${84+rn()*16},50%,${22+rn()*14}%,.12)`);for(let i=0;i<15000;i++){const x=rn()*w,y=rn()*w,a=rn()*6.3,l=4+rn()*8;g.strokeStyle=`hsla(${76+rn()*26},${42+rn()*22}%,${18+rn()*26}%,.6)`;g.lineWidth=1.1;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke()}});
- const tAsf=tek((g,w)=>{g.fillStyle='#4a4a4d';g.fillRect(0,0,w,w);for(let i=0;i<26000;i++){const v=40+rn()*75;g.fillStyle=`rgba(${v},${v},${v+3},.5)`;g.fillRect(rn()*w,rn()*w,1+rn()*1.6,1+rn()*1.6)}leke(g,w,14,30,80,()=>'rgba(20,20,24,.05)')});
- const tTas=tek((g,w)=>{g.fillStyle='#a89c91';g.fillRect(0,0,w,w);for(let j=0;j<8;j++)for(let i=-1;i<5;i++){const x=i*128+(j%2)*64,y=j*64,v=rn()*12-6;g.fillStyle=`rgb(${176+v},${164+v},${153+v})`;g.fillRect(x+1.5,y+1.5,125,61);for(let k=0;k<26;k++){g.fillStyle=`rgba(${rn()>.5?'255,250,245':'90,80,72'},.06)`;g.fillRect(x+2+rn()*110,y+2+rn()*56,4+rn()*18,1+rn()*3)}}});
- const tArn=tek((g,w)=>{g.fillStyle='#5f5954';g.fillRect(0,0,w,w);const n=9,d=w/n,R=(i,j,k)=>{const q=Math.sin(((i+n)%n)*12.9+((j+n)%n)*78.2+k*37.7)*43758.5;return q-Math.floor(q)};for(let j=-1;j<=n;j++)for(let i=-1;i<=n;i++){const x=(i+.5+(j%2?.5:0))*d+(R(i,j,1)-.5)*d*.22,y=(j+.5)*d+(R(i,j,2)-.5)*d*.2,v=R(i,j,3)*34;g.fillStyle=`rgb(${126+v},${119+v},${112+v*.9})`;g.beginPath();for(let k=0;k<9;k++){const a=k/9*6.283,r=d*(.43+R(i+k,j,4)*.1);g.lineTo(x+Math.cos(a)*r*1.06,y+Math.sin(a)*r*.96)}g.closePath();g.fill();g.fillStyle='rgba(255,250,240,.08)';g.beginPath();g.arc(x-d*.1,y-d*.1,d*.22,0,7);g.fill()}});
- const tKum=tek((g,w)=>{g.fillStyle='#cbb193';g.fillRect(0,0,w,w);leke(g,w,90,14,70,()=>`rgba(${rn()>.5?'236,214,184':'168,140,110'},.07)`);for(let i=0;i<12000;i++){g.fillStyle=`rgba(${rn()>.5?'240,222,196':'140,112,84'},.16)`;g.fillRect(rn()*w,rn()*w,1+rn()*2,1+rn()*1.5)}});
- const tKal=tek((g,w)=>{g.fillStyle='#b5b2ad';g.fillRect(0,0,w,w);for(let j=0;j<4;j++)for(let i=0;i<4;i++){const v=rn()*10-5;g.fillStyle=`rgb(${200+v},${197+v},${192+v})`;g.fillRect(i*128+1.5,j*128+1.5,125,125)}for(let i=0;i<5000;i++){g.fillStyle=`rgba(${rn()>.5?'255,255,255':'110,105,100'},.1)`;g.fillRect(rn()*w,rn()*w,2,1)}});
  // zemin: katman maskeleriyle karisim
- const ze=L('#fff',{transparent:true,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});ze.defines={USE_UV:''};
- const U={m1:r1,m2:r2,tC:tCim,tA:tAsf,tT:tTas,tR:tArn,tK:tKum,tS:tKal};
- ze.onBeforeCompile=s=>{for(const k in U)s.uniforms[k]={value:U[k]};s.uniforms.ol={value:new T.Vector2(TW*M,TH*M)};
-  s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
-   uniform sampler2D m1,m2,tC,tA,tT,tR,tK,tS;uniform vec2 ol;
-   vec3 dk(sampler2D s,vec2 p,float f,float g){vec3 a=texture2D(s,p*f).rgb,b=texture2D(s,p*f*.173+.37).rgb,o=texture2D(s,p*f,9.).rgb;return a*mix(vec3(1.),b/o,g);}`)
-  .replace('#include <map_fragment>',`{vec2 p=vUv*ol;vec3 a=smoothstep(.36,.64,texture2D(m1,vUv).rgb);vec3 b=texture2D(m2,vUv).rgb;vec2 c=smoothstep(.36,.64,b.gr);c=smoothstep(.36,.64,vec2(b.r,b.g));
-   vec3 k=dk(tT,p,.42,.3);k=mix(k,dk(tS,p,.4,.25),c.x);k=mix(k,dk(tR,p,.34,.3),c.y);k=mix(k,dk(tC,p,.45,.75),a.r);k=mix(k,dk(tK,p,.22,.6),a.b);k=mix(k,dk(tA,p,.4,.5),a.g);
-   diffuseColor.rgb*=k;diffuseColor.a*=b.b;}`)};
+ const ze=I.zemin();
  const V2=(x,y)=>{const[a,b]=px(x,y);return new T.Vector2(a,-b)};
  const egri=d=>{const p=[];for(let i=0;i<d.length;i+=2){const[x,z]=px(d[i],d[i+1]);p.push(new T.Vector3(x,0,z))}return new T.CatmullRomCurve3(p,true).getPoints(d.length*3).slice(0,-1).map(v=>new T.Vector2(v.x,-v.z))};
  const cok=h=>{const p=[];for(let i=0;i<h.length;i+=2)p.push(V2(h[i],h[i+1]));return p};
@@ -46,15 +31,11 @@ export default async function bahce({T,S,M,CX,CY,TW,TH,px,tuval,env,dalga,mobil,
 
  // su yuzeyleri
  const suM=[];
- const lagun=P('#fff',.07,{envMapIntensity:.75,normalMap:dalga,normalScale:new T.Vector2(.22,.22)});lagun.defines={...lagun.defines,USE_UV:''};
- const duz={value:0};lagun.onBeforeCompile=s=>{s.uniforms.rs={value:rs};s.uniforms.zt=duz;s.uniforms.ol={value:new T.Vector2(TW*M,TH*M)};s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vD;').replace('#include <begin_vertex>',`#include <begin_vertex>\nvD=vec2((position.x/${M.toFixed(5)}+${CX}.)/${TW}.,1.-(position.z/${M.toFixed(5)}+${CY}.)/${TH}.);`);
-  s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nuniform sampler2D rs;uniform vec2 ol;uniform float zt;varying vec2 vD;
-   float ag(vec2 p){vec2 q=p;float c=0.;for(int i=0;i<3;i++){float t=zt*.6+float(i)*1.7;q=p+vec2(sin(q.y*1.3+t),cos(q.x*1.2-t));c+=1./length(vec2(sin(q.x*1.7+t)*2.2,cos(q.y*1.6-t)*2.2)+.35);}return c/3.;}`)
-  .replace('#include <map_fragment>',`float d=texture2D(rs,vD).r;vec3 k=mix(vec3(.56,.80,.74),vec3(.10,.52,.50),smoothstep(.0,.22,d));k=mix(k,vec3(.015,.24,.31),smoothstep(.2,.85,d));k+=vec3(.5,.62,.55)*pow(clamp(ag(vD*ol*1.15)*.62,0.,1.),5.)*(1.-smoothstep(.1,.75,d))*.55;diffuseColor.rgb*=k;`)};
- const suY=(sh,m,y)=>{const g=yat(new T.ShapeGeometry(sh),y),p=g.attributes.position,u=g.attributes.uv;for(let i=0;i<p.count;i++)u.setXY(i,p.getX(i),p.getZ(i));const q=new T.Mesh(g,m);q.receiveShadow=true;G.add(q);return q};
+ const lagun=I.lagun(),SU=[];
+ const suY=(sh,m,y)=>{const g=yat(new T.ShapeGeometry(sh),y),p=g.attributes.position,u=g.attributes.uv;for(let i=0;i<p.count;i++)u.setXY(i,p.getX(i),p.getZ(i));const q=new T.Mesh(g,m);G.add(q);SU.push(q);return q};
  {const s=new T.Shape(lagP);s.holes.push(new T.Path(adaP));suY(s,lagun,-.05);suY(new T.Shape(cocP),lagun,-.05)}
  const moz=tek((g,w)=>{g.fillStyle='#8fc4d6';g.fillRect(0,0,w,w);for(let i=0;i<16;i++)for(let j=0;j<16;j++){g.fillStyle=`hsl(${196+rn()*12},${42+rn()*18}%,${40+rn()*20}%)`;g.fillRect(i*32+1,j*32+1,30,30)}});
- const mozM=L('#fff',{map:moz,emissive:'#3fb4cf',emissiveMap:moz,emissiveIntensity:.5}),havM=P('#2fa3c6',.08,{transparent:true,opacity:.42,normalMap:dalga,normalScale:new T.Vector2(.16,.16),envMapIntensity:.55,depthWrite:false});suM.push(lagun,havM);
+ const mozM=I.mal({map:moz,color:new T.Color(.95,1.1,1.15)},'ZM'),havM=I.havuz();
  const tasK='#ded8cf',hg=[];
  for(const h of HAVUZ){const p=cok(h),g=yat(new T.ShapeGeometry(new T.Shape(p)),-1.2),q=g.attributes.position,u=g.attributes.uv;for(let i=0;i<q.count;i++)u.setXY(i,q.getX(i)/4,q.getZ(i)/4);hg.push(g.index?g.toNonIndexed():g);
   const w=p.map(v=>[v.x,-v.y]),mz=w.reduce((a,b)=>[a[0]+b[0]/4,a[1]+b[1]/4],[0,0]);
@@ -112,7 +93,7 @@ export default async function bahce({T,S,M,CX,CY,TW,TH,px,tuval,env,dalga,mobil,
 
  // sosyal alan
  const kare=(x0,y0,x1,y1,f,y=.02,n=1024)=>{const[a,b]=W(x0,y0),[c,d]=W(x1,y1),w=c-a,h=d-b,t=tuval(n,Math.round(n*h/w),g=>f(g,n/w,w,h));t.anisotropy=aniso;const q=new T.Mesh(new T.PlaneGeometry(w,h),L('#fff',{map:t,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}));q.rotation.x=-Math.PI/2;q.position.set((a+c)/2,y,(b+d)/2);q.receiveShadow=true;G.add(q);return[(a+c)/2,(b+d)/2,w,h]};
- const cim2=(x0,y0,x1,y1,c)=>kare(x0,y0,x1,y1,(g,k,w,h)=>{g.fillStyle=c;g.fillRect(0,0,w*k,h*k);for(let i=0;i<9000;i++){g.fillStyle=`rgba(${rn()>.5?'190,205,140':'60,80,40'},.22)`;g.fillRect(rn()*w*k,rn()*h*k,2,2)}},.012,512);
+ const cim2=(x0,y0,x1,y1,c,yy=.012)=>kare(x0,y0,x1,y1,(g,k,w,h)=>{g.fillStyle=c;g.fillRect(0,0,w*k,h*k);for(let i=0;i<9000;i++){g.fillStyle=`rgba(${rn()>.5?'190,205,140':'60,80,40'},.22)`;g.fillRect(rn()*w*k,rn()*h*k,2,2)}},yy,512);
  cim2(1945,832,2062,984,'#7f9453');cim2(1947,1120,2050,1302,'#83985a');
  const bs=kare(1949,838,2061,890,(g,k,w,h)=>{g.fillStyle='#cdb06f';g.fillRect(0,0,w*k,h*k);g.strokeStyle='#fff';g.lineWidth=.09*k;const r=(a,b,c,d)=>g.strokeRect(a*k,b*k,c*k,d*k);r(.4,.4,w-.8,h-.8);g.beginPath();g.moveTo(w/2*k,.4*k);g.lineTo(w/2*k,(h-.4)*k);g.stroke();g.beginPath();g.arc(w/2*k,h/2*k,1.3*k,0,7);g.stroke();for(const s of[0,1]){const X=u=>(s?w-u:u)*k;g.strokeRect(Math.min(X(.4),X(4.4)),(h/2-1.6)*k,4*k,3.2*k);g.beginPath();g.arc(X(4.4),h/2*k,1.3*k,0,7);g.stroke();g.beginPath();g.ellipse(X(1),h/2*k,5*k,3.6*k,0,s?1.571:-1.571,s?4.712:1.571);g.stroke()}});
  for(const s of[-1,1])koy([si('#3b3f43',.09,.1,3.2),kt('#3b3f43',1,.09,.09,.45,3,0),kt('#f7f7f5',.05,.95,1.5,.95,2.75,0),(()=>{const g=new T.TorusGeometry(.23,.02,6,20);g.rotateX(Math.PI/2);g.translate(1.22,3.02,0);return boy(g,'#d8521e')})()],bs[0]+s*(bs[2]/2-.3),bs[1],s>0?Math.PI:0);
@@ -130,7 +111,7 @@ export default async function bahce({T,S,M,CX,CY,TW,TH,px,tuval,env,dalga,mobil,
  {const c=(x0,y0,x1,y1)=>{const[a,b]=W(x0,y0),[p,q]=W(x1,y1);sabit.push(kt('#e9e6df',p-a+.2,.18,q-b+.2,(a+p)/2,0,(b+q)/2),kt('#4f7a2c',p-a,.75,q-b,(a+p)/2,.05,(b+q)/2))};c(1955,1145,1973,1151);c(1960,1151,1968,1200);c(1986,1164,2012,1170);c(1986,1180,2012,1186);c(2012,1166,2022,1184);c(2018,1148,2047,1155);c(2039,1155,2047,1196)}
  for(const[a,b,r,s]of[[1992,1135,3,.8],[1966,1225,2.9,.7],[2022,1216,3.3,.9]]){const g=new T.SphereGeometry(r,24,8,0,6.2832,0,1.5708);g.scale(1,s/r,.72);koy(boy(g,'#8c8a4c',(p,i)=>.85+.25*Math.abs(Math.sin(p.getX(i)*3+p.getZ(i)*4))),...W(a,b),-.5,0)}
  // cocuk parki
- {cim2(1950,1243,2042,1292,'#5d7a6d');const[x,z]=W(1985,1264),w='#b9824a',k=[];for(const[a,h]of[[0,1.5],[3.4,1.1]]){for(const u of[-.8,.8])for(const v of[-.8,.8])k.push(kt(w,.14,h+2,.14,a+u,0,v));k.push(kt('#9a6a3a',1.8,.1,1.8,a,h,0));for(const s of[-1,1])k.push(kt(w,1.8,.08,.06,a,h+.75,s*.85),kt('#c2452d',1.95,.06,1.3,a,h+2.15,s*.48,0,s*.6))}
+ {cim2(1950,1243,2042,1292,'#5d7a6d',.03);const[x,z]=W(1985,1264),w='#b9824a',k=[];for(const[a,h]of[[0,1.5],[3.4,1.1]]){for(const u of[-.8,.8])for(const v of[-.8,.8])k.push(kt(w,.14,h+2,.14,a+u,0,v));k.push(kt('#9a6a3a',1.8,.1,1.8,a,h,0));for(const s of[-1,1])k.push(kt(w,1.8,.08,.06,a,h+.75,s*.85),kt('#c2452d',1.95,.06,1.3,a,h+2.15,s*.48,0,s*.6))}
   for(let i=0;i<7;i++)k.push(kt('#9a6a3a',.2,.06,1.1,.95+i*.26,1.45-i*.06,0));k.push(kt('#e3a82b',.8,.08,3.4,0,.72,-2.3,0,-.47),kt('#e3a82b',.06,.3,3.4,.4,.78,-2.3,0,-.47),kt('#e3a82b',.06,.3,3.4,-.4,.78,-2.3,0,-.47));for(let i=0;i<6;i++)k.push(kt('#9a6a3a',.9,.05,.22,3.4,.1+i*.19,1.9-i*.2));
   for(const s of[-1,1])k.push(kt(w,.1,2.4,.1,-4+s*1.4,0,-.5,0,.2),kt(w,.1,2.4,.1,-4+s*1.4,0,.5,0,-.2));k.push(kt(w,2.9,.12,.12,-4,2.28,0));for(const s of[-.6,.6])k.push(kt('#222',.5,.05,.22,-4+s,.5,0),kt('#777',.02,1.75,.02,-4+s-.22,.53,0),kt('#777',.02,1.75,.02,-4+s+.22,.53,0));koy(k,x,z,.5);
   const[p,q]=W(2022,1270),e=[];const H=3.4,B=2.6;for(const[a,b]of[[-1,-1],[1,-1],[1,1],[-1,1]]){e.push([0,H,0,a*B,0,b*B])}for(let i=1;i<6;i++){const u=i/6*B,y=H*(1-i/6);e.push([-u,y,-u,u,y,-u],[u,y,-u,u,y,u],[u,y,u,-u,y,u],[-u,y,u,-u,y,-u]);}for(let i=-2;i<3;i++){const t=i/3*B;for(const s of[-1,1])e.push([0,H,0,t,0,s*B],[0,H,0,s*B,0,t])}const a=new Float32Array(e.flat());const g=new T.BufferGeometry;g.setAttribute('position',new T.BufferAttribute(a,3));const l=new T.LineSegments(g,new T.LineBasicMaterial({color:'#b02a1e'}));l.position.set(p,0,q);G.add(l);koy(si('#8d9296',.06,.08,3.6),p,q)}
@@ -154,7 +135,7 @@ export default async function bahce({T,S,M,CX,CY,TW,TH,px,tuval,env,dalga,mobil,
  // blok tabelalari
  const ad=Object.keys(blok).sort(),yz=tuval(1024,1024,(g,w)=>{g.clearRect(0,0,w,w);g.fillStyle='#17191b';g.textAlign='center';g.textBaseline='middle';g.font='600 64px Georgia,serif';ad.forEach((a,i)=>g.fillText('BLOK '+a,(i%4+.5)*256,(Math.floor(i/4)+.5)*256,240))});const tg=[];
  const tabela=(a,mt,c,t,y,yon)=>{const i=ad.indexOf(a),g=new T.PlaneGeometry(2.5,2.5),u=g.attributes.uv;for(let k=0;k<4;k++)u.setXY(k,(i%4+u.getX(k))/4,1-(Math.floor(i/4)+1-u.getY(k))/4);if(yon<0)g.rotateY(Math.PI);g.translate(c,y,t);g.applyMatrix4(mt);tg.push(g)};
- const tabelaBitir=h=>{if(tg.length)h.add(new T.Mesh(mergeGeometries(tg),new T.MeshBasicMaterial({map:yz,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3})))};
+ const tabelaBitir=h=>{if(tg.length)h.add(new T.Mesh(mergeGeometries(tg),new T.MeshBasicMaterial({map:yz,color:'#ffffff',transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3})))};
  // yurunebilirlik: bina ve su engel
  const iç=(p,x,y)=>{let k=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a.y>y)!==(b.y>y)&&x<(b.x-a.x)*(y-a.y)/(b.y-a.y)+a.x)k=!k}return k};
  const hp=HAVUZ.map(cok),kp=[[1134,803,-.75],[1279,857,-.18]].map(([a,b,r])=>[...W(a,b),r]),bn=Object.values(blok).map(b=>({o:[b.o[0]-CX*M,b.o[1]-CY*M],a:b.a,n:b.n,s0:Math.min(...b.u.map(q=>q[3])),s1:Math.max(...b.u.map(q=>q[4]))}));
@@ -163,5 +144,18 @@ export default async function bahce({T,S,M,CX,CY,TW,TH,px,tuval,env,dalga,mobil,
   for(const b of bn){const dx=x-b.o[0],dz=z-b.o[1],s=dx*b.a[0]+dz*b.a[1],t=dx*b.n[0]+dz*b.n[1];if(s>b.s0-.4&&s<b.s1+.4&&t>-5.2&&t<5.4)return 1}
   if(Math.hypot(x-bar[0],z-bar[1])<7.2)return 1;if(iç(lagP,x,-z)&&!iç(adaP,x,-z)||iç(cocP,x,-z))return 1;for(const p of hp)if(iç(p,x,-z))return 1;return Math.abs(x)>205||Math.abs(z)>132?1:0};
  const kot=(x,z)=>{for(const[a,b,r]of kp){const dx=x-a,dz=z-b,u=dx*Math.cos(r)-dz*Math.sin(r),v=dx*Math.sin(r)+dz*Math.cos(r);if(Math.abs(u)<5&&Math.abs(v)<1.7)return .6-Math.min(1,Math.abs(u)/4.9)**2*.5}return 0};
- const dalgala=t=>{duz.value=t;for(const m of suM)if(m.normalMap)m.normalMap.offset.set(t*.012,t*.008)};
- return{G,engel,kot,dalgala,tabela,tabelaBitir,bn}}
+ 
+ // hazir isiga gecis: her parca icin uygun malzeme, esyalara gunes gorme bilgisi
+ const izg=new Map;for(const[x,z,a,c,d]of GVT)izg.set(Math.round(x*5)+'_'+Math.round(z*5),[a/100,c/100,d/100]);const gor=(x,z)=>{const X=Math.round(x*5),Z=Math.round(z*5);for(const[i,j]of[[0,0],[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]]){const q=izg.get((X+i)+'_'+(Z+j));if(q)return q}return null};
+ const esya=ad=>{const e=I.ES[ad],g=new T.BufferGeometry,f=(a,k)=>new Float32Array(a.map(k));g.setAttribute('position',new T.BufferAttribute(f(e.p,v=>v/1000),3));g.setAttribute('normal',new T.BufferAttribute(f(e.n,v=>v/100),3));g.setAttribute('color',new T.BufferAttribute(f(e.c,v=>(v/255)**2),3));return g};
+ const onb=new Map,e4=new T.Matrix4,ev=new T.Vector3;let sabitM=null;
+ const cev=o=>{const m=o.material,k=m.uuid;if(m.isMeshBasicMaterial&&m.defines)return;if(m===vm&&!o.isInstancedMesh&&o.geometry.attributes.position.count>3e4){sabitM=o;o.material=I.mal({vertexColors:true},'LB');return}
+  o.geometry.computeBoundingBox();const b=o.geometry.boundingBox,duzl=!o.isInstancedMesh&&(b.max.y-b.min.y<.05||(o.rotation.x&&b.max.z-b.min.z<.05)),cam=m===vp||(m.metalness>.2&&m.color),y=m.side===T.DoubleSide&&m===vd,tr=m.transparent,kk=k+duzl+(o.isInstancedMesh?1:0);
+  if(!onb.has(kk)){const q={color:m.color,map:m.map,vertexColors:m.vertexColors,side:m.side,transparent:tr,opacity:m.opacity,polygonOffset:m.polygonOffset,polygonOffsetFactor:m.polygonOffsetFactor,polygonOffsetUnits:m.polygonOffsetUnits};
+   onb.set(kk,m.isMeshBasicMaterial?m:I.mal(q,duzl?'ZM':'GV',{son:m.normalMap||(tr&&m.isMeshStandardMaterial)?I.CAM('.07',4):cam?I.CAM('.05',2):'',tan:y||(m.side===T.DoubleSide&&!duzl)?{YAPRAK:''}:{}}))}
+  o.material=onb.get(kk)};
+ const gvEk=o=>{const g=o.geometry,a=new Float32Array(o.count*3);for(let i=0;i<o.count;i++){o.getMatrixAt(i,e4);ev.setFromMatrixPosition(e4);a.set(gor(ev.x,ev.z)||[1,1,.85],i*3)}g.setAttribute('gv',new T.InstancedBufferAttribute(a,3))};
+ G.traverse(o=>{if(!o.isMesh)return;if(o.isInstancedMesh&&(o.count===203||(o.count===9&&o.material===vm))){const l=o.count===203;o.geometry=esya(l?'sezlong':'masa');o.material=I.rattan()}else cev(o);if(o.isInstancedMesh)gvEk(o)});
+ S.traverse(o=>{if(o.isInstancedMesh&&o.name==='palm'){const a=new Float32Array(o.count*3);for(let i=0;i<o.count;i++){o.getMatrixAt(i,e4);ev.setFromMatrixPosition(e4);const q=o.geometry.index&&o.material.alphaTest?[1,1,1]:gor(ev.x,ev.z)||[1,1,.9];a.set(q,i*3)}o.geometry.setAttribute('gv',new T.InstancedBufferAttribute(a,3))}});
+ const dalgala=t=>{I.U.zt.value=t};
+ return{G,sabit:sabitM,su:SU,engel,kot,dalgala,tabela,tabelaBitir,bn}}
