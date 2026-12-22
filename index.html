@@ -145,6 +145,13 @@ footer b{font-weight:800;color:var(--ink)}
 #gor{max-width:calc(100% - 84px);overflow-x:auto;scrollbar-width:none}#gor::-webkit-scrollbar{display:none}#gor button{flex:none;white-space:nowrap}
 
 #card .fy{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:800;margin:6px 0}#card .fy em{font-style:normal;font-size:12px;padding:3px 8px;border-radius:8px;background:#e7f6ec;color:#11703a}
+
+#car{position:fixed;inset:0;z-index:21;background:#eef1f0;display:flex;flex-direction:column;align-items:center;padding:70px 12px 12px}
+#car .ub{position:absolute;left:12px;top:12px;display:flex;gap:10px;align-items:flex-start}#car .ub button{min-height:46px;padding:0 16px;border-radius:13px;background:#0d2226;color:#fff;font-weight:800}#car .ub p{margin:0;font-weight:800;font-size:17px;color:#0d2226}#car .ub small{display:block;font-size:13px;font-weight:600;opacity:.75}
+#car .carL{flex:1;min-height:0;width:100%;display:flex;gap:14px;justify-content:center;align-items:center;overflow-x:auto}#car .carL a{flex:none;height:100%;max-height:640px;display:flex;flex-direction:column;align-items:center;gap:8px;color:#0d2226;font-weight:800;text-decoration:none}
+#car .carL img{flex:1;min-height:0;aspect-ratio:4/5;border-radius:12px;box-shadow:0 4px 18px #0003}#car .carL span{padding:8px 16px;border-radius:11px;background:#fff;box-shadow:0 2px 8px #0002}
+#car .bek{font-weight:700;color:#40585c}#car .carA{display:flex;gap:10px;padding-top:10px}#car .carA button{min-height:48px;padding:0 20px;border-radius:13px;background:var(--kat);color:#fff;font-weight:800}
+@media(max-width:700px){#car .carL{justify-content:flex-start;scroll-snap-type:x mandatory}#car .carL a{scroll-snap-align:center;max-height:none;width:82%;height:auto}#car .carL img{width:100%;height:auto;flex:none}}
 </style></head><body>
 <div id="aciliyor"><b>Lagoon Verde</b><p>Yükleniyor</p></div>
 <main>
@@ -179,6 +186,7 @@ footer b{font-weight:800;color:var(--ink)}
 <div id="ic" hidden role="dialog" aria-label="3D gezinti"><div id="icB"><button id="icG">Kapat</button><p></p></div><p id="icI">Sürükle: etrafa bak<br>Zemine dokun: yürü</p><p id="icN">Duvar, kapı ve pencereler mimari projeden. Renk ve ışık temsilidir.</p></div>
 
 <div id="p3" hidden role="dialog" aria-label="360 derece görünüm"><div class="ub"><button id="p3k">Kapat</button><p></p></div><div class="p3g"></div><div class="icO"></div><p class="nt"></p></div>
-<div id="tp" hidden role="dialog" aria-label="3D kat planı"><div class="ub"><button id="tpk">Kapat</button><p></p></div><img alt="Eşyalı 3D kat planı"><div class="tpS"></div><button id="tp360">Bu tipin 360° turu</button><p class="nt"></p></div>
-<script>window.WEB=1</script><script src="app.js?v=1797903594" defer></script>
+<div id="car" hidden role="dialog" aria-label="Carousel görselleri"><div class="ub"><button id="cark">Kapat</button><p></p></div><div class="carL"></div><div class="carA"><button id="carH" hidden>Hepsini indir</button><button id="carP" hidden>Paylaş</button></div></div>
+<div id="tp" hidden role="dialog" aria-label="3D kat planı"><div class="ub"><button id="tpk">Kapat</button><p></p></div><img alt="3D kat planı"><div class="tpS"></div><button id="tp360">Bu tipin 360° turu</button><p class="nt"></p></div>
+<script>window.WEB=1</script><script src="app.js?v=1797926026" defer></script>
 </body></html>
