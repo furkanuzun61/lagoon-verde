@@ -81,7 +81,7 @@ polygon{fill:var(--kat);stroke:#fff;stroke-width:2.4;vector-effect:none}
 #icB p{margin:0;padding:8px 14px;border-radius:13px;background:#fff;color:#0d2226;font-weight:800;line-height:1.2;box-shadow:0 2px 8px #0004}#icB p small{display:block;font-weight:600;font-size:13px;color:#4d6468}
 #icG,.icU{min-height:46px;padding:0 16px;border-radius:13px;background:#0d2226;color:#fff;font-weight:800;box-shadow:0 2px 8px #0004}
 .icU{position:absolute;right:12px;top:12px}.icU[aria-pressed=true]{background:var(--kat)}
-.icR{position:absolute;right:12px;top:66px;min-height:46px;padding:0 16px;border-radius:13px;background:#fff;color:#0d2226;font-weight:800;box-shadow:0 2px 8px #0004}.icF{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:12px;background:#0b1315ee;cursor:zoom-out}.icF img{display:block;max-width:100%;max-height:100%;min-height:0;object-fit:contain;border-radius:10px}
+.icS{position:absolute;right:12px;top:66px;min-height:46px;padding:0 16px;border-radius:13px;background:#fff;color:#0d2226;font-weight:800;box-shadow:0 2px 8px #0004}.icY{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;padding:12px 20px;border-radius:13px;background:#0d2226e0;color:#fff;font-weight:800;z-index:2}.icR{position:absolute;right:12px;top:120px;min-height:46px;padding:0 16px;border-radius:13px;background:#fff;color:#0d2226;font-weight:800;box-shadow:0 2px 8px #0004}.icF{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:12px;background:#0b1315ee;cursor:zoom-out}.icF img{display:block;max-width:100%;max-height:100%;min-height:0;object-fit:contain;border-radius:10px}
 .icO{position:absolute;left:0;right:0;bottom:34px;display:flex;gap:8px;overflow-x:auto;padding:4px 12px;scrollbar-width:none;touch-action:pan-x}.icO::-webkit-scrollbar{display:none}
 .icO button{flex:none;min-height:50px;padding:5px 14px;border-radius:13px;background:#fff;color:#0d2226;font-weight:800;line-height:1.15;box-shadow:0 2px 8px #0004}.icO button:first-child{margin-left:auto}.icO button:last-child{margin-right:auto}
 .icO small,.icE small{display:block;font-size:13px;font-weight:600;opacity:.75}.icO [aria-pressed=true]{background:var(--kat);color:#fff}
@@ -139,9 +139,9 @@ footer b{font-weight:800;color:var(--ink)}
 #tp{position:fixed;inset:0;z-index:20;background:#eef1f0;display:flex;flex-direction:column;align-items:center}#tp img{flex:1;min-height:0;width:100%;object-fit:contain;padding:64px 12px 0}
 #tp .ub{position:absolute;left:12px;top:12px;display:flex;gap:10px;align-items:flex-start}#tp .ub button{min-height:46px;padding:0 16px;border-radius:13px;background:#0d2226;color:#fff;font-weight:800}#tp .ub p{margin:0;font-weight:800;font-size:17px;color:#0d2226}#tp .ub small{display:block;font-size:13px;font-weight:600;opacity:.75}
 #tp .tpS{display:flex;gap:8px;overflow-x:auto;max-width:100%;padding:8px 12px;scrollbar-width:none}#tp .tpS button{flex:none;min-height:46px;padding:0 15px;border-radius:13px;background:#fff;color:#0d2226;font-weight:800;box-shadow:0 2px 8px #0002}#tp .tpS [aria-pressed=true]{background:var(--kat);color:#fff}
-#tp360{position:absolute;right:12px;top:12px;min-height:46px;padding:0 16px;border-radius:13px;background:var(--kat);color:#fff;font-weight:800}
+#tpG{position:absolute;right:12px;top:12px;min-height:46px;padding:0 16px;border-radius:13px;background:var(--kat);color:#fff;font-weight:800}
 #tp .nt{margin:0 0 8px;padding:0 12px;font-size:13px;font-weight:600;color:#40585c;text-align:center}
-@media(max-width:700px){#p3 .p3g{top:64px;left:12px;right:12px;transform:none;overflow-x:auto}#tp360{top:auto;bottom:86px}}
+@media(max-width:700px){#p3 .p3g{top:64px;left:12px;right:12px;transform:none;overflow-x:auto}#tpG{position:static;margin:0 0 8px}}
 #gor{max-width:calc(100% - 84px);overflow-x:auto;scrollbar-width:none}#gor::-webkit-scrollbar{display:none}#gor button{flex:none;white-space:nowrap}
 
 #card .fy{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:800;margin:6px 0}#card .fy em{font-style:normal;font-size:12px;padding:3px 8px;border-radius:8px;background:#e7f6ec;color:#11703a}
@@ -183,9 +183,9 @@ footer b{font-weight:800;color:var(--ink)}
 </aside>
 <footer>Bu yazılım Furkan Uzun tarafından geliştirilmiştir. Tüm hakları saklıdır. <a href="https://www.furkanuzun.com" target="_blank" rel="noopener">www.furkanuzun.com</a></footer>
 </main>
-<div id="ic" hidden role="dialog" aria-label="3D gezinti"><div id="icB"><button id="icG">Kapat</button><p></p></div><p id="icI">Sürükle: etrafa bak<br>Zemine dokun: yürü</p><p id="icN">Duvar, kapı ve pencereler mimari projeden. Renk ve ışık temsilidir.</p></div>
+<div id="ic" hidden role="dialog" aria-label="3D gezinti"><div id="icB"><button id="icG">Kapat</button><p></p></div><p id="icI">Sürükle: etrafa bak<br>Zemine dokun: yürü</p><p id="icN">Ölçüler mimari projeden. Mobilya, renk ve ışık temsilidir.</p></div>
 
 <div id="car" hidden role="dialog" aria-label="Carousel görselleri"><div class="ub"><button id="cark">Kapat</button><p></p></div><div class="carL"></div><div class="carA"><button id="carH" hidden>Hepsini indir</button><button id="carP" hidden>Paylaş</button></div></div>
-<div id="tp" hidden role="dialog" aria-label="3D kat planı"><div class="ub"><button id="tpk">Kapat</button><p></p></div><img alt="3D kat planı"><div class="tpS"></div><p class="nt"></p></div>
-<script>window.WEB=1</script><script src="app.js?v=1798008029" defer></script>
+<div id="tp" hidden role="dialog" aria-label="3D kat planı"><div class="ub"><button id="tpk">Kapat</button><p></p></div><img alt="3D kat planı"><div class="tpS"></div><button id="tpG"></button><p class="nt"></p></div>
+<script>window.WEB=1</script><script src="app.js?v=1798114123" defer></script>
 </body></html>
