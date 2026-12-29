@@ -14,6 +14,7 @@
 
 
 
+
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a1c);--ink:light-dark(#0d2226,#eef6f5);--dim:light-dark(#4d6468,#a3b9bb);--line:light-dark(#d3dfe0,#2a4044);--soft:light-dark(#e6f3f2,#16292c);--kat:#0d4fe0}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root[data-kat="1"]{--kat:#c4006a}
@@ -245,6 +246,30 @@ main>header{grid-row:1}main>nav{grid-row:2;grid-column:1/-1}main>#map{grid-row:3
 @media(max-width:380px){h1{font-size:19px}header p{font-size:12px}#logo{gap:7px}#logo img{height:21px}main>header{padding:8px 12px}}
 @media(max-width:820px) and (max-height:720px),(max-height:520px){#map:has(#card:not([hidden])) #zoom{display:none}}
 @media(max-height:520px){#card{padding:9px 12px 10px}#card b{font-size:24px}#card span{font-size:16px;padding:3px 9px}#card .fy{font-size:20px;margin-top:4px}#card .is{margin-top:7px;gap:6px}#card .is button,#card .is #icAcB{min-height:41px;font-size:14px}#card.yol ol{font-size:13px}}
+
+/* ==== tanitim turu ==== */
+.turda #icB,.turda>:is(#icI,#icN,.icO,.icR,.icU,.icS,.icE,.pad){display:none!important}#ic.turda{background:#0d2226}#ic.turda canvas{transition-duration:.22s}.turda .icY{background:none;color:#fff;box-shadow:none}
+.tur{position:absolute;inset:0;z-index:3;color:#fff}.tur h2{margin:0;font-weight:800;text-wrap:balance}
+.tuE{position:absolute;inset:0;width:100%;height:100%;border-radius:0;cursor:pointer}
+.tuU,.tuA{position:absolute;left:0;right:0;z-index:1;pointer-events:none}.tuU button,.tuA button{pointer-events:auto}
+.tuU{top:0;display:flex;align-items:center;gap:14px;padding:12px 20px 30px;background:linear-gradient(#08181bb8,#08181b00)}
+.tuC{flex:1;display:flex;gap:5px}.tuC button{flex:1;height:48px;display:flex;align-items:center}.tuC i{flex:1;height:5px;border-radius:3px;background:#ffffff5c;overflow:hidden}.tuC s{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:0 0}@media(hover:hover){.tuC button:hover i{height:9px}}
+.tuK{flex:none;min-height:46px;padding:0 18px;border-radius:13px;background:#fff;color:#0d2226;font-weight:800}
+.tuA{bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:110px 32px 28px;background:linear-gradient(#08181b00,#08181bc7 62%)}
+.tuY{max-width:600px}.tuY h2{font-size:38px;line-height:1.08}.tuY p{margin:8px 0 0;font-size:19px;font-weight:500;line-height:1.4;text-wrap:pretty}
+.tuG{margin-top:14px;min-height:48px;padding:0 20px;border-radius:13px;background:#0d4fe0;color:#fff;font-weight:800}
+.tuD{flex:none;display:flex;gap:8px}.tuD button{min-width:54px;min-height:54px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;background:#fff;color:#0d2226;font-weight:800}.tuO{min-width:146px!important}.tuO svg{stroke-width:3}
+.tur button:focus-visible{outline:3px solid #fff;outline-offset:2px}.tuE:focus-visible{outline-offset:-6px!important}
+.tuS{position:absolute;inset:0;z-index:2;display:grid;place-items:center;padding:16px;background:#08181bb3}.tuS>div{width:min(400px,100%);display:grid;gap:10px}.tuS h2{font-size:34px}.tuS p{margin:0 0 8px;font-size:18px}.tuS button{min-height:56px;border-radius:14px;background:#fff;color:#0d2226;font-size:17px;font-weight:800}.tuS button:first-of-type{background:#0d4fe0;color:#fff}
+.bitti .tuA{display:none}.bitti .tuU{z-index:3}
+.yi [data-git=tur]{grid-column:1/-1}
+#turB{display:none}
+@media(max-width:820px),(max-height:520px){
+ #gor [data-m=tur]{display:none}#turB{position:absolute;left:12px;top:56px;display:flex;align-items:center;gap:7px;min-height:46px;padding:0 15px 0 11px;border-radius:13px;background:#fff;color:#0d2226;font-size:15px;font-weight:800;box-shadow:0 2px 8px #0004}#turB svg{width:21px;height:21px}#map:is(.acik,.duz) #turB,#map:has(#card:not([hidden])) #turB,#map:has(#lej[hidden]) #turB:not(.lejsiz){display:none}
+ .tuU{padding:calc(8px + env(safe-area-inset-top)) 14px 26px;flex-wrap:wrap;gap:2px 10px;justify-content:flex-end}.tuC{flex:1 0 100%;gap:4px}.tuC button{height:30px}.tuC i{height:4px}
+ .tuA{flex-direction:column;align-items:stretch;gap:16px;padding:90px 18px calc(18px + env(safe-area-inset-bottom))}.tuY h2{font-size:28px}.tuY p{font-size:17px}.tuD button{flex:1}.tuO{flex:2.2!important}
+}
+@media(max-height:520px){.tuU{flex-wrap:nowrap}.tuC{flex:1}.tuC button{height:46px}.tuA{flex-direction:row;align-items:flex-end;padding:50px 18px 12px}.tuY h2{font-size:24px}.tuY p{font-size:15px;margin-top:3px}.tuG{margin-top:7px;min-height:44px}.tuD button{min-height:48px;flex:none!important}.tuS{overflow-y:auto}.tuS>div{grid-template-columns:1fr 1fr;width:min(560px,100%)}.tuS h2,.tuS p{grid-column:1/-1}.tuS p{margin:0}}
 </style></head><body>
 <div id="aciliyor"><b>Lagoon Verde</b><p>Yükleniyor</p></div>
 <main>
@@ -265,13 +290,14 @@ main>header{grid-row:1}main>nav{grid-row:2;grid-column:1/-1}main>#map{grid-row:3
 <div id="kon"><button id="geri" hidden>Tüm site</button><button id="sol" class="ok" aria-label="Sola döndür">‹</button><button id="oto" aria-pressed="false">Döndür</button><button id="sagg" class="ok" aria-label="Sağa döndür">›</button></div>
 <div id="zoom"><button id="zi" aria-label="Yakınlaştır">+</button><button id="zo" aria-label="Uzaklaştır">−</button><button id="zt" aria-label="Tüm siteyi göster">Tüm site</button><button id="tamE">Tam ekran</button><button id="yardB">Yardım</button></div>
 <p id="lej" hidden><i></i>Renkli daireler müsait</p>
+<button id="turB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Tanıtım turu</button>
 <p id="ipucu" role="status" hidden></p>
 <button id="bul"></button>
 <div id="ak" hidden></div>
 <div id="card" hidden aria-live="polite"></div>
 </section>
 
-<nav id="gor" aria-label="Görünüm"><button data-m="uc" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M9.5 21v-6h5v6"/></svg><span><b class="uz">Site</b><b class="ks">Site</b><small>Genel görünüm</small></span></button><button data-m="plan" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg><span><b class="uz">Plan</b><b class="ks">Plan</b><small>Düz harita</small></span></button><button data-m="acik" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5"/></svg><span><b class="uz">Açık kat</b><b class="ks">Açık kat</b><small>İçleri üstten gör</small></span></button><button data-m="tp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 11h7V4M11 20v-5M16 11h4"/></svg><span><b class="uz">Daire planları</b><b class="ks">Planlar</b><small>Tiplere bak</small></span></button><button data-m="gez"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4" r="1.8"/><path d="m10 21 2.5-6L10 12l1-5 3.5 2.5L18 11M11 7 7.5 9 7 12.5M12.5 15l4 6"/></svg><span><b class="uz">Sitede yürü</b><b class="ks">Yürü</b><small>Ortak alanlar</small></span></button><button data-m="cevre" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.3 7-12A7 7 0 0 0 5 9c0 5.7 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span><b class="uz">Çevre</b><b class="ks">Çevre</b><small>Market, plaj, otel</small></span></button></nav>
+<nav id="gor" aria-label="Görünüm"><button data-m="uc" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M9.5 21v-6h5v6"/></svg><span><b class="uz">Site</b><b class="ks">Site</b><small>Genel görünüm</small></span></button><button data-m="plan" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg><span><b class="uz">Plan</b><b class="ks">Plan</b><small>Düz harita</small></span></button><button data-m="acik" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5"/></svg><span><b class="uz">Açık kat</b><b class="ks">Açık kat</b><small>İçleri üstten gör</small></span></button><button data-m="tp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 11h7V4M11 20v-5M16 11h4"/></svg><span><b class="uz">Daire planları</b><b class="ks">Planlar</b><small>Tiplere bak</small></span></button><button data-m="gez"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4" r="1.8"/><path d="m10 21 2.5-6L10 12l1-5 3.5 2.5L18 11M11 7 7.5 9 7 12.5M12.5 15l4 6"/></svg><span><b class="uz">Sitede yürü</b><b class="ks">Yürü</b><small>Ortak alanlar</small></span></button><button data-m="cevre" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.3 7-12A7 7 0 0 0 5 9c0 5.7 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span><b class="uz">Çevre</b><b class="ks">Çevre</b><small>Market, plaj, otel</small></span></button><button data-m="tur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span><b class="uz">Tanıtım turu</b><b class="ks">Tur</b><small>Kendiliğinden gezdirir</small></span></button></nav>
 <aside aria-label="Daire listesi">
 <div class="tut"><b id="tutB">Daireler</b><button id="tutK">Kapat</button></div>
 <input id="ara" type="search" placeholder="Daire no ara, örnek: G14" aria-label="Daire ara" autocomplete="off" spellcheck="false">
@@ -289,10 +315,10 @@ main>header{grid-row:1}main>nav{grid-row:2;grid-column:1/-1}main>#map{grid-row:3
 <div id="yard" hidden role="dialog" aria-modal="true" aria-labelledby="yardH"><div class="yk" tabindex="-1">
 <button id="yardK" aria-label="Kapat">×</button>
 <h2 id="yardH">Ne yapmak istersin?</h2>
-<div class="yi"><button data-git="liste"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span><b id="yardL">Daire bul</b><small>Numara veya tipe göre</small></span></button><button data-git="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V3h10v18M3 21h18M13 12h.01M16 6h3v15"/></svg><span><b>Bir dairenin içini gez</b><small>Eşyalı örnek, 1+1 loft</small></span></button><button data-git="gez"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4" r="1.8"/><path d="m10 21 2.5-6L10 12l1-5 3.5 2.5L18 11M11 7 7.5 9 7 12.5M12.5 15l4 6"/></svg><span><b>Sitede yürü</b><small>Lagün, havuz, spor alanı</small></span></button><button data-git="uc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M9.5 21v-6h5v6"/></svg><span><b>Siteye yukarıdan bak</b><small>Bütün bloklar</small></span></button></div>
+<div class="yi"><button data-git="tur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span><b>Tanıtım turunu izle</b><small>Yaklaşık 1,5 dakika</small></span></button><button data-git="liste"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span><b id="yardL">Daire bul</b><small>Numara veya tipe göre</small></span></button><button data-git="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V3h10v18M3 21h18M13 12h.01M16 6h3v15"/></svg><span><b>Bir dairenin içini gez</b><small>Eşyalı örnek, 1+1 loft</small></span></button><button data-git="gez"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4" r="1.8"/><path d="m10 21 2.5-6L10 12l1-5 3.5 2.5L18 11M11 7 7.5 9 7 12.5M12.5 15l4 6"/></svg><span><b>Sitede yürü</b><small>Lagün, havuz, spor alanı</small></span></button><button data-git="uc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M9.5 21v-6h5v6"/></svg><span><b>Siteye yukarıdan bak</b><small>Bütün bloklar</small></span></button></div>
 <h3>Nasıl kullanılır?</h3>
 <ul id="yardE"></ul>
 <p class="yn">Bu ekranı <b>Yardım</b> düğmesinden tekrar açabilirsin.</p>
 </div></div>
-<script>window.WEB=1</script><script src="app.js?v=1798446659" defer></script>
+<script>window.WEB=1</script><script src="app.js?v=1798566891" defer></script>
 </body></html>
