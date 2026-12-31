@@ -16,6 +16,7 @@
 
 
 
+
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a1c);--ink:light-dark(#0d2226,#eef6f5);--dim:light-dark(#4d6468,#a3b9bb);--line:light-dark(#d3dfe0,#2a4044);--soft:light-dark(#e6f3f2,#16292c);--kat:#0d4fe0}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root[data-kat="1"]{--kat:#c4006a}
@@ -87,10 +88,10 @@ polygon{fill:var(--kat);stroke:#fff;stroke-width:2.4;vector-effect:none}
 #icG,.icU{min-height:46px;padding:0 16px;border-radius:13px;background:#0d2226;color:#fff;font-weight:800;box-shadow:0 2px 8px #0004}
 .icU{position:absolute;right:12px;top:12px}.icU[aria-pressed=true]{background:var(--kat)}
 .icS{position:absolute;right:12px;top:66px;min-height:46px;padding:0 16px;border-radius:13px;background:#fff;color:#0d2226;font-weight:800;box-shadow:0 2px 8px #0004}.icY{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;padding:12px 20px;border-radius:13px;background:#0d2226e0;color:#fff;font-weight:800;z-index:2}.icR{position:absolute;right:12px;top:120px;min-height:46px;padding:0 16px;border-radius:13px;background:#fff;color:#0d2226;font-weight:800;box-shadow:0 2px 8px #0004}.icF{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:12px;background:#0b1315ee;cursor:zoom-out}.icF img{display:block;max-width:100%;max-height:100%;min-height:0;object-fit:contain;border-radius:10px}
-.icO{position:absolute;left:0;right:0;bottom:34px;display:flex;gap:8px;overflow-x:auto;padding:4px 12px;scrollbar-width:none;touch-action:pan-x}.icO::-webkit-scrollbar{display:none}
+.icO{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:8px;overflow-x:auto;padding:4px 12px;scrollbar-width:none;touch-action:pan-x}.icO::-webkit-scrollbar{display:none}
 .icO button{flex:none;min-height:50px;padding:5px 14px;border-radius:13px;background:#fff;color:#0d2226;font-weight:800;line-height:1.15;box-shadow:0 2px 8px #0004}.icO button:first-child{margin-left:auto}.icO button:last-child{margin-right:auto}
 .icO small,.icE small{display:block;font-size:13px;font-weight:600;opacity:.75}.icO [aria-pressed=true]{background:var(--kat);color:#fff}
-#icN{position:absolute;left:0;right:0;bottom:0;margin:0;padding:6px 12px;text-align:center;font-size:13px;font-weight:600;line-height:1.3;color:#fff;background:#0d2226b8;pointer-events:none}
+
 .icE{position:absolute;left:0;top:0;padding:5px 9px;border-radius:9px;background:#0d2226;color:#fff;font-style:normal;font-weight:800;font-size:13px;line-height:1.2;text-align:center;white-space:nowrap;pointer-events:none}
 #icI{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);margin:0;padding:12px 18px;border-radius:13px;background:#0d2226e0;color:#fff;font-weight:600;text-align:center;pointer-events:none;max-width:88%}
 
@@ -233,7 +234,7 @@ main>header{grid-row:1}main>nav{grid-row:2;grid-column:1/-1}main>#map{grid-row:3
  footer{display:none}
  #card{left:8px;right:8px;bottom:8px;width:auto;padding:14px 14px 12px}#map.acik #card{bottom:8px}#card.yol{width:auto}
  #card .is button{min-height:48px;font-size:15px}#card p{font-size:15px}#card .fy{font-size:23px}
- .icO{bottom:44px}#icN{font-size:12px}.icO button{min-height:48px;padding:4px 13px;font-size:15px}
+ .icO button{min-height:48px;padding:4px 13px;font-size:15px}
  .icO:not(:has(button:nth-child(7))){flex-wrap:wrap;justify-content:center;gap:6px}.icO:not(:has(button:nth-child(7))) button{margin:0}
  .icO:has(button:nth-child(7)){bottom:10px;-webkit-mask-image:linear-gradient(90deg,#0000,#000 22px,#000 calc(100% - 34px),#0000);mask-image:linear-gradient(90deg,#0000,#000 22px,#000 calc(100% - 34px),#0000);padding:4px 22px}
  .pad{bottom:164px}.icO:has(button:nth-child(7))~.pad{bottom:76px}
@@ -249,7 +250,7 @@ main>header{grid-row:1}main>nav{grid-row:2;grid-column:1/-1}main>#map{grid-row:3
 @media(max-height:520px){#card{padding:9px 12px 10px}#card b{font-size:24px}#card span{font-size:16px;padding:3px 9px}#card .fy{font-size:20px;margin-top:4px}#card .is{margin-top:7px;gap:6px}#card .is button,#card .is #icAcB{min-height:41px;font-size:14px}#card.yol ol{font-size:13px}}
 
 /* ==== tanitim turu ==== */
-.turda #icB,.turda>:is(#icI,#icN,.icO,.icR,.icU,.icS,.icE,.pad){display:none!important}#ic.turda{background:#0d2226}#ic.turda canvas{transition-duration:.22s}.turda .icY{background:none;color:#fff;box-shadow:none}
+.turda #icB,.turda>:is(#icI,.icO,.icR,.icU,.icS,.icE,.pad){display:none!important}#ic.turda{background:#0d2226}#ic.turda canvas{transition-duration:.22s}.turda .icY{background:none;color:#fff;box-shadow:none}
 .tur{position:absolute;inset:0;z-index:3;color:#fff}.tur h2{margin:0;font-weight:800;text-wrap:balance}
 .tuE{position:absolute;inset:0;width:100%;height:100%;border-radius:0;cursor:pointer}
 .tuU,.tuA{position:absolute;left:0;right:0;z-index:1;pointer-events:none}.tuU button,.tuA button{pointer-events:auto}
@@ -308,7 +309,7 @@ main>header{grid-row:1}main>nav{grid-row:2;grid-column:1/-1}main>#map{grid-row:3
 </aside>
 <footer>Bu yazılım Furkan Uzun tarafından geliştirilmiştir. Tüm hakları saklıdır. <a href="https://www.furkanuzun.com" target="_blank" rel="noopener">www.furkanuzun.com</a></footer>
 </main>
-<div id="ic" hidden role="dialog" aria-label="3D gezinti"><div id="icB"><button id="icG">‹ Geri</button><p></p></div><p id="icI"></p><p id="icN">Ölçüler mimari projeden. Mobilya, klima, priz, renk ve ışık temsilidir.</p></div>
+<div id="ic" hidden role="dialog" aria-label="3D gezinti"><div id="icB"><button id="icG">‹ Geri</button><p></p></div><p id="icI"></p></div>
 
 <div id="car" hidden role="dialog" aria-label="Paylaşım görselleri"><div class="ub"><button id="cark">‹ Geri</button><p></p></div><div class="carL"></div><div class="carA"><button id="carH" hidden>Hepsini indir</button><button id="carP" hidden>Paylaş</button></div></div>
 <div id="tp" hidden role="dialog" aria-label="3D kat planı"><div class="ub"><button id="tpk">‹ Geri</button><p></p></div><img alt="3D kat planı"><div class="tpS"></div><button id="tpG"></button><p class="nt"></p></div>
@@ -321,5 +322,5 @@ main>header{grid-row:1}main>nav{grid-row:2;grid-column:1/-1}main>#map{grid-row:3
 <ul id="yardE"></ul>
 <p class="yn">Bu ekranı <b>Yardım</b> düğmesinden tekrar açabilirsin.</p>
 </div></div>
-<script>window.WEB=1</script><script src="app.js?v=1798570247" defer></script>
+<script>window.WEB=1</script><script src="app.js?v=1798719269" defer></script>
 </body></html>
